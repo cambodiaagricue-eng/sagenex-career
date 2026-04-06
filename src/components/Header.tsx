@@ -1,6 +1,7 @@
 import { Link, useLocation } from "react-router-dom";
 import { useState } from "react";
 import { Menu, X } from "lucide-react";
+import { motion, AnimatePresence } from "framer-motion";
 
 const Header = () => {
   const location = useLocation();
@@ -66,9 +67,16 @@ const Header = () => {
       </div>
 
       {/* Mobile Menu Overlay */}
-      {mobileMenuOpen && (
-        <div className="fixed inset-0 top-16 bg-background/95 backdrop-blur-sm z-50 md:hidden">
-          <nav className="container mx-auto px-4 py-6 flex flex-col gap-4">
+      <AnimatePresence>
+        {mobileMenuOpen && (
+          <motion.div 
+            initial={{ opacity: 0, y: -20 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -20 }}
+            transition={{ duration: 0.2 }}
+            className="fixed inset-0 top-16 bg-background/95 backdrop-blur-sm z-50 md:hidden"
+          >
+            <nav className="container mx-auto px-4 py-6 flex flex-col gap-4">
             {navLinks.map((link) => {
               const isActive = link.to === "/" ? location.pathname === "/" : location.pathname.startsWith(link.to);
               return (
@@ -97,9 +105,10 @@ const Header = () => {
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
               </svg>
             </a>
-          </nav>
-        </div>
-      )}
+            </nav>
+          </motion.div>
+        )}
+      </AnimatePresence>
     </header>
   );
 };

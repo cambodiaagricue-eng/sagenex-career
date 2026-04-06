@@ -5,6 +5,7 @@ import JobCard from "@/components/JobCard";
 import Breadcrumbs from "@/components/Breadcrumbs";
 import AnimatedStat from "@/components/AnimatedStat";
 import { ArrowRight, CheckCircle2 } from "lucide-react";
+import { motion } from "framer-motion";
 import careerHero from "@/assets/career-hero.jpg";
 import ecosystemBg from "@/assets/ecosystem-bg.jpg";
 import teamCulture from "@/assets/team-culture.jpg";
@@ -138,12 +139,12 @@ const Home = () => {
 
       {/* Stats Bar */}
       <section className="border-b border-border bg-card">
-        <div className="container mx-auto px-4 py-6">
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-6 text-center">
-            <AnimatedStat value={openJobs.length} label="Open Positions" />
-            <AnimatedStat value="5+" label="Platforms" />
-            <AnimatedStat value="Global" label="Remote Friendly" />
-            <AnimatedStat value="6+" label="Sectors" />
+        <div className="container mx-auto px-2 md:px-4 py-4 md:py-6">
+          <div className="grid grid-cols-4 gap-2 md:gap-6 text-center">
+            <AnimatedStat value={openJobs.length} label="Open Positions" index={0} />
+            <AnimatedStat value="5+" label="Platforms" index={1} />
+            <AnimatedStat value="Global" label="Remote Friendly" index={2} />
+            <AnimatedStat value="6+" label="Sectors" index={3} />
           </div>
         </div>
       </section>
@@ -184,88 +185,206 @@ const Home = () => {
               Our Ecosystem
             </h2>
             <p className="text-base text-muted-foreground leading-relaxed">
-              Sagenex operates a diversified portfolio of platforms and services across the digital asset and blockchain sectors.
+              Sagenex operates a diversified portfolio of platforms and services
+              across the digital asset and blockchain sectors.
             </p>
           </div>
-          
+
           {/* Cloud Visualization */}
           <div className="relative max-w-6xl mx-auto min-h-[500px] md:min-h-[600px] flex items-center justify-center overflow-hidden">
             {/* SVG for connecting lines */}
-            <svg className="absolute inset-0 w-full h-full pointer-events-none" style={{ zIndex: 0 }}>
+            <motion.svg
+              className="absolute inset-0 w-full h-full pointer-events-none"
+              style={{ zIndex: 0 }}
+            >
               {/* Line to SG Trading (top left) */}
-              <line x1="50%" y1="50%" x2="25%" y2="10%" stroke="hsl(var(--primary))" strokeWidth="2" strokeDasharray="5,5" opacity="0.3" />
+              <motion.line
+                x1="50%"
+                y1="50%"
+                x2="25%"
+                y2="5%"
+                stroke="hsl(var(--primary))"
+                strokeWidth="2"
+                strokeDasharray="5,5"
+                initial={{ pathLength: 0, opacity: 0 }}
+                whileInView={{ pathLength: 1, opacity: 0.3 }}
+                viewport={{ once: true }}
+                transition={{ duration: 1, delay: 0.2, ease: "easeInOut" }}
+              />
               {/* Line to SGChain (top right) */}
-              <line x1="50%" y1="50%" x2="95%" y2="25%" stroke="hsl(var(--primary))" strokeWidth="2" strokeDasharray="5,5" opacity="0.3" />
+              <motion.line
+                x1="50%"
+                y1="50%"
+                x2="95%"
+                y2="25%"
+                stroke="hsl(var(--primary))"
+                strokeWidth="2"
+                strokeDasharray="5,5"
+                initial={{ pathLength: 0, opacity: 0 }}
+                whileInView={{ pathLength: 1, opacity: 0.3 }}
+                viewport={{ once: true }}
+                transition={{ duration: 1, delay: 0.4, ease: "easeInOut" }}
+              />
               {/* Line to SGGOLD (bottom right) */}
-              <line x1="50%" y1="50%" x2="75%" y2="75%" stroke="hsl(var(--primary))" strokeWidth="2" strokeDasharray="5,5" opacity="0.3" />
+              <motion.line
+                x1="50%"
+                y1="50%"
+                x2="72%"
+                y2="70%"
+                stroke="hsl(var(--primary))"
+                strokeWidth="2"
+                strokeDasharray="5,5"
+                initial={{ pathLength: 0, opacity: 0 }}
+                whileInView={{ pathLength: 1, opacity: 0.3 }}
+                viewport={{ once: true }}
+                transition={{ duration: 1, delay: 0.6, ease: "easeInOut" }}
+              />
               {/* Line to SGBN (bottom left) */}
-              <line x1="50%" y1="50%" x2="35%" y2="95%" stroke="hsl(var(--primary))" strokeWidth="2" strokeDasharray="5,5" opacity="0.3" />
+              <motion.line
+                x1="50%"
+                y1="50%"
+                x2="35%"
+                y2="95%"
+                stroke="hsl(var(--primary))"
+                strokeWidth="2"
+                strokeDasharray="5,5"
+                initial={{ pathLength: 0, opacity: 0 }}
+                whileInView={{ pathLength: 1, opacity: 0.3 }}
+                viewport={{ once: true }}
+                transition={{ duration: 1, delay: 0.8, ease: "easeInOut" }}
+              />
               {/* Line to SGSE (left) */}
-              <line x1="50%" y1="50%" x2="5%" y2="35%" stroke="hsl(var(--primary))" strokeWidth="2" strokeDasharray="5,5" opacity="0.3" />
-            </svg>
-            
+              <motion.line
+                x1="50%"
+                y1="50%"
+                x2="5%"
+                y2="35%"
+                stroke="hsl(var(--primary))"
+                strokeWidth="2"
+                strokeDasharray="5,5"
+                initial={{ pathLength: 0, opacity: 0 }}
+                whileInView={{ pathLength: 1, opacity: 0.3 }}
+                viewport={{ once: true }}
+                transition={{ duration: 1, delay: 1.0, ease: "easeInOut" }}
+              />
+            </motion.svg>
+
             {/* Central Hub */}
             <div className="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 z-10">
               <div className="w-20 h-20 md:w-32 md:h-32 rounded-full bg-primary flex items-center justify-center shadow-2xl border-2 md:border-4 border-primary/20">
-                <span className="text-white font-bold text-xs md:text-xl text-center leading-tight">Sagenex<br/>Ecosystem</span>
+                <span className="text-white font-bold text-xs md:text-xl text-center leading-tight">
+                  Sagenex
+                  <br />
+                  Ecosystem
+                </span>
               </div>
             </div>
-            
+
             {/* Orbital Platforms */}
-            <div className="absolute top-4 left-1/4 transform -translate-x-1/2 z-20">
+            <motion.div 
+              initial={{ opacity: 0, scale: 0.8 }}
+              whileInView={{ opacity: 1, scale: 1 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.4, delay: 1.4 }}
+              className="absolute top-4 left-1/4 transform -translate-x-1/2 z-20"
+            >
               <div className="group cursor-pointer">
                 <div className="px-3 py-1.5 md:px-6 md:py-3 bg-card border border-primary md:border-2 rounded-full shadow-lg hover:shadow-xl hover:scale-110 transition-all duration-300 relative">
-                  <span className="text-xs md:text-sm font-semibold text-foreground">SG Trading</span>
+                  <span className="text-xs md:text-sm font-semibold text-foreground">
+                    SG Trading
+                  </span>
                 </div>
                 <div className="absolute hidden group-hover:block top-full mt-2 w-64 bg-card border border-border p-3 rounded-lg shadow-xl z-20">
-                  <p className="text-xs text-muted-foreground">Advanced crypto & digital asset trading platform</p>
+                  <p className="text-xs text-muted-foreground">
+                    Advanced crypto & digital asset trading platform
+                  </p>
                 </div>
               </div>
-            </div>
-            
-            <div className="absolute top-1/4 right-4 z-20">
+            </motion.div>
+
+            <motion.div 
+              initial={{ opacity: 0, scale: 0.8 }}
+              whileInView={{ opacity: 1, scale: 1 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.4, delay: 1.6 }}
+              className="absolute top-1/4 right-4 z-20"
+            >
               <div className="group cursor-pointer">
                 <div className="px-3 py-1.5 md:px-6 md:py-3 bg-card border border-primary md:border-2 rounded-full shadow-lg hover:shadow-xl hover:scale-110 transition-all duration-300 relative">
-                  <span className="text-xs md:text-sm font-semibold text-foreground">SGChain</span>
+                  <span className="text-xs md:text-sm font-semibold text-foreground">
+                    SGChain
+                  </span>
                 </div>
                 <div className="absolute hidden group-hover:block top-full mt-2 w-64 bg-card border border-border p-3 rounded-lg shadow-xl z-20 right-0">
-                  <p className="text-xs text-muted-foreground">Decentralized blockchain platform</p>
+                  <p className="text-xs text-muted-foreground">
+                    Decentralized blockchain platform
+                  </p>
                 </div>
               </div>
-            </div>
-            
-            <div className="absolute bottom-1/4 right-1/4 transform translate-x-4 md:translate-x-8 z-20">
+            </motion.div>
+
+            <motion.div 
+              initial={{ opacity: 0, scale: 0.8 }}
+              whileInView={{ opacity: 1, scale: 1 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.4, delay: 1.8 }}
+              className="absolute bottom-1/4 right-1/4 transform translate-x-4 md:translate-x-8 z-20"
+            >
               <div className="group cursor-pointer">
                 <div className="px-3 py-1.5 md:px-6 md:py-3 bg-card border border-primary md:border-2 rounded-full shadow-lg hover:shadow-xl hover:scale-110 transition-all duration-300 relative">
-                  <span className="text-xs md:text-sm font-semibold text-foreground">SGGOLD</span>
+                  <span className="text-xs md:text-sm font-semibold text-foreground">
+                    SGGOLD
+                  </span>
                 </div>
-                <div className="absolute hidden group-hover:block top-full mt-2 w-64 bg-card border border-border p-3 rounded-lg shadow-xl z-20">
-                  <p className="text-xs text-muted-foreground">Gold-backed loyalty rewards program</p>
+                <div className="absolute hidden group-hover:block top-full mt-2 w-48 md:w-64 bg-card border border-border p-3 rounded-lg shadow-xl z-20 right-0 md:left-0">
+                  <p className="text-xs text-muted-foreground">
+                    Gold-backed loyalty rewards program
+                  </p>
                 </div>
               </div>
-            </div>
-            
-            <div className="absolute bottom-4 left-1/3 z-20">
+            </motion.div>
+
+            <motion.div 
+              initial={{ opacity: 0, scale: 0.8 }}
+              whileInView={{ opacity: 1, scale: 1 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.4, delay: 2.0 }}
+              className="absolute bottom-4 left-1/3 z-20"
+            >
               <div className="group cursor-pointer">
                 <div className="px-3 py-1.5 md:px-6 md:py-3 bg-card border border-primary md:border-2 rounded-full shadow-lg hover:shadow-xl hover:scale-110 transition-all duration-300 relative">
-                  <span className="text-xs md:text-sm font-semibold text-foreground">SGBN</span>
+                  <span className="text-xs md:text-sm font-semibold text-foreground">
+                    SGBN
+                  </span>
                 </div>
                 <div className="absolute hidden group-hover:block bottom-full mb-2 w-64 bg-card border border-border p-3 rounded-lg shadow-xl z-20">
-                  <p className="text-xs text-muted-foreground">Professional business networking platform</p>
+                  <p className="text-xs text-muted-foreground">
+                    Professional business networking platform
+                  </p>
                 </div>
               </div>
-            </div>
-            
-            <div className="absolute top-1/3 left-4 z-20">
+            </motion.div>
+
+            <motion.div 
+              initial={{ opacity: 0, scale: 0.8 }}
+              whileInView={{ opacity: 1, scale: 1 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.4, delay: 2.2 }}
+              className="absolute top-1/3 left-4 z-20"
+            >
               <div className="group cursor-pointer">
                 <div className="px-3 py-1.5 md:px-6 md:py-3 bg-card border border-primary md:border-2 rounded-full shadow-lg hover:shadow-xl hover:scale-110 transition-all duration-300 relative">
-                  <span className="text-xs md:text-sm font-semibold text-foreground">SGSE</span>
+                  <span className="text-xs md:text-sm font-semibold text-foreground">
+                    SGSE
+                  </span>
                 </div>
                 <div className="absolute hidden group-hover:block top-full mt-2 w-64 bg-card border border-border p-3 rounded-lg shadow-xl z-20">
-                  <p className="text-xs text-muted-foreground">Tokenized securities exchange platform</p>
+                  <p className="text-xs text-muted-foreground">
+                    Tokenized securities exchange platform
+                  </p>
                 </div>
               </div>
-            </div>
+            </motion.div>
           </div>
         </div>
       </section>
